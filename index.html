@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>渋谷おすすめグルメ4選</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 600px;
+    background: #0d0d0d;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .poster {
+    width: 600px;
+    background: #0d0d0d;
+    padding: 36px 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 背景装飾 */
+  .poster::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,180,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,80,80,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ヘッダー */
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #ffb400;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .header h1 span {
+    color: #ffb400;
+  }
+  .header .sub {
+    font-size: 12px;
+    color: #888;
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 24px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ffb400, transparent);
+  }
+  .divider span {
+    font-size: 18px;
+  }
+
+  /* カードグリッド */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 20px 18px;
+    border: 1px solid #2a2a2a;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent, #ffb400);
+  }
+
+  .card:nth-child(1) { --accent: #ffb400; }
+  .card:nth-child(2) { --accent: #ff6b6b; }
+  .card:nth-child(3) { --accent: #4ecdc4; }
+  .card:nth-child(4) { --accent: #a78bfa; }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--accent, #ffb400);
+    opacity: 0.18;
+    position: absolute;
+    top: 10px; right: 14px;
+    line-height: 1;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent, #ffb400);
+    border: 1px solid var(--accent, #ffb400);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-name {
+    font-size: 16px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .card-sub {
+    font-size: 10px;
+    color: #777;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .card-desc {
+    font-size: 11.5px;
+    color: #bbb;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card-meta span {
+    font-size: 10px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .card-meta span b {
+    color: #aaa;
+    font-weight: 700;
+  }
+  .meta-icon {
+    font-size: 11px;
+  }
+
+  /* フッター */
+  .footer {
+    margin-top: 28px;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 18px;
+  }
+  .footer p {
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 1.5px;
+  }
+  .footer .area-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="header">
+    <div class="eyebrow">Shibuya Gourmet Selection</div>
+    <h1>渋谷 おすすめ<br><span>グルメ 4選</span></h1>
+    <div class="sub">友人・同僚へのシェア用まとめ</div>
+  </div>
+
+  <div class="divider"><span>🍽</span></div>
+
+  <div class="grid">
+
+    <!-- 1: もやし -->
+    <div class="card">
+      <div class="card-num">1</div>
+      <div class="card-tag">居酒屋</div>
+      <div class="card-name">もやし</div>
+      <div class="card-sub">渋谷センタービルB1F</div>
+      <div class="card-desc">
+        もやし料理 × 飲み放題コースが充実。名門レストラン出身シェフによるヘルシー・高コスパ料理が自慢の隠れ家居酒屋。宴会・女子会にも◎
+      </div>
+      <div class="card-meta">
+        <span><span class="meta-icon">📍</span><b>渋谷駅</b> 徒歩3分</span>
+        <span><span class="meta-icon">💴</span>約 <b>¥3,000〜3,999</b></span>
+        <span><span class="meta-icon">🕐</span>17:00〜24:00</span>
+      </div>
+    </div>
+
+    <!-- 2: 東京基地 -->
+    <div class="card">
+      <div class="card-num">2</div>
+      <div class="card-tag">カフェ / イタリアン</div>
+      <div class="card-name">Risotto Cafe<br>東京基地</div>
+      <div class="card-sub">道玄坂・渋谷センター街 7F</div>
+      <div class="card-desc">
+        常時10種以上の手づくりリゾットが揃うカジュアルカフェ。ランチからディナーまで通し営業で、女子会・誕生日プランも人気。
+      </div>
+      <div class="card-meta">
+        <span><span class="meta-icon">📍</span><b>渋谷駅</b>A2出口 徒歩1分</span>
+        <span><span class="meta-icon">💴</span>約 <b>¥1,250〜1,800</b></span>
+        <span><span class="meta-icon">🕐</span>11:30〜23:00</span>
+      </div>
+    </div>
+
+    <!-- 3: ときわ亭 -->
+    <div class="card">
+      <div class="card-num">3</div>
+      <div class="card-tag">焼肉 / ホルモン</div>
+      <div class="card-name">0秒レモンサワー<br>ときわ亭 渋谷</div>
+      <div class="card-sub">道玄坂1-5-5 藤木ビル2F</div>
+      <div class="card-desc">
+        仙台ホルモン焼肉酒場。タンや塩ホルモンが食べ放題コースで3,849円〜と鬼コスパ！0秒サーバーで注ぐレモンサワーが名物。
+      </div>
+      <div class="card-meta">
+        <span><span class="meta-icon">📍</span><b>渋谷駅</b>ハチ公口 徒歩5分</span>
+        <span><span class="meta-icon">💴</span>約 <b>¥3,849〜</b>（食べ飲み放題）</span>
+        <span><span class="meta-icon">🕐</span>平日16:30〜 / 土日12:00〜</span>
+      </div>
+    </div>
+
+    <!-- 4: trias dining -->
+    <div class="card">
+      <div class="card-num">4</div>
+      <div class="card-tag">ビストロ / 貸切</div>
+      <div class="card-name">trias dining<br>トリアスダイニング</div>
+      <div class="card-sub">桜丘町10-4 2F（渋谷〜代官山間）</div>
+      <div class="card-desc">
+        デザイン×料理×音楽の隠れ家ビストロ。アイスランド産ラムやカナダ産ムール貝が絶品。DJブース完備で貸切・二次会にも最適。
+      </div>
+      <div class="card-meta">
+        <span><span class="meta-icon">📍</span><b>渋谷駅</b> 徒歩5分</span>
+        <span><span class="meta-icon">💴</span>約 <b>¥5,000〜</b></span>
+        <span><span class="meta-icon">🕐</span>11:30〜23:00</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>情報は変更になる場合があります。ご来店前に各店舗へご確認ください。</p>
+    <div class="area-badge">📍 渋谷エリア</div>
+  </div>
+</div>
+</body>
+</html>
