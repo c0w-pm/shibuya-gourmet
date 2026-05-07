@@ -7,289 +7,460 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
-    width: 600px;
     background: #0d0d0d;
     font-family: 'Noto Sans JP', sans-serif;
+    padding: 16px;
   }
-
   .poster {
-    width: 600px;
-    background: #0d0d0d;
-    padding: 36px 28px 32px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* 背景装飾 */
-  .poster::before {
-    content: '';
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 320px; height: 320px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,180,0,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .poster::after {
-    content: '';
-    position: absolute;
-    bottom: -60px; left: -60px;
-    width: 240px; height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,80,80,0.08) 0%, transparent 70%);
-    pointer-events: none;
+    max-width: 480px;
+    margin: 0 auto;
   }
 
   /* ヘッダー */
-  .header {
-    text-align: center;
-    margin-bottom: 28px;
-    position: relative;
-  }
+  .header { text-align: center; margin-bottom: 18px; }
   .header .eyebrow {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #ffb400;
-    text-transform: uppercase;
-    margin-bottom: 6px;
+    font-size: 10px; letter-spacing: 4px; color: #ffb400;
+    text-transform: uppercase; margin-bottom: 4px;
   }
   .header h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.1;
-    letter-spacing: -1px;
+    font-size: 28px; font-weight: 900; color: #fff; line-height: 1.15;
   }
-  .header h1 span {
-    color: #ffb400;
-  }
-  .header .sub {
-    font-size: 12px;
-    color: #888;
-    margin-top: 8px;
-    letter-spacing: 2px;
-  }
+  .header h1 span { color: #ffb400; }
+  .header .sub { font-size: 10px; color: #555; margin-top: 6px; letter-spacing: 1.5px; }
+
   .divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 20px 0 24px;
+    display: flex; align-items: center; gap: 8px; margin: 14px 0 16px;
   }
   .divider::before, .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
+    content: ''; flex: 1; height: 1px;
     background: linear-gradient(to right, transparent, #ffb400, transparent);
   }
-  .divider span {
-    font-size: 18px;
-  }
+  .divider span { font-size: 16px; }
 
-  /* カードグリッド */
-  .grid {
+  /* ===== 2×2 グリッド ===== */
+  .grid2x2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 10px;
   }
 
   .card {
     background: #1a1a1a;
-    border-radius: 14px;
-    padding: 20px 18px;
+    border-radius: 12px;
     border: 1px solid #2a2a2a;
-    position: relative;
     overflow: hidden;
-    transition: transform 0.2s;
+    position: relative;
+    cursor: pointer;
   }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: var(--accent, #ffb400);
-  }
-
   .card:nth-child(1) { --accent: #ffb400; }
   .card:nth-child(2) { --accent: #ff6b6b; }
   .card:nth-child(3) { --accent: #4ecdc4; }
   .card:nth-child(4) { --accent: #a78bfa; }
 
+  .card-accent-top {
+    height: 3px;
+    background: var(--accent);
+  }
+
+  /* 画像 */
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .card:hover .card-img img { transform: scale(1.04); }
+
+  /* 番号バッジ */
   .card-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    font-weight: 900;
-    color: var(--accent, #ffb400);
-    opacity: 0.18;
     position: absolute;
-    top: 10px; right: 14px;
-    line-height: 1;
+    top: 7px; left: 7px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #000;
+    font-size: 11px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
   }
 
+  /* グラデーションオーバーレイ */
+  .card-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+  }
+
+  /* カード本文 */
+  .card-info {
+    padding: 8px 10px 10px;
+  }
   .card-tag {
-    display: inline-block;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent, #ffb400);
-    border: 1px solid var(--accent, #ffb400);
-    border-radius: 4px;
-    padding: 2px 8px;
-    margin-bottom: 10px;
+    font-size: 8px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 3px;
   }
-
   .card-name {
-    font-size: 16px;
-    font-weight: 900;
-    color: #fff;
-    margin-bottom: 4px;
-    line-height: 1.3;
+    font-size: 12px; font-weight: 900; color: #fff;
+    line-height: 1.3; margin-bottom: 4px;
   }
+  .card-walk {
+    font-size: 10px; color: #888; margin-bottom: 6px;
+  }
+  .card-walk b { color: #ffb400; }
+  .card-price {
+    font-size: 10px; color: #777;
+  }
+  .card-price b { color: #aaa; }
 
-  .card-sub {
-    font-size: 10px;
-    color: #777;
-    margin-bottom: 12px;
-    letter-spacing: 0.5px;
+  /* リンクボタン（小） */
+  .card-links {
+    display: flex; gap: 4px; padding: 0 10px 10px; flex-wrap: wrap;
   }
+  .btn {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 9px; font-weight: 700;
+    padding: 4px 8px; border-radius: 20px; text-decoration: none;
+  }
+  .btn-tabelog { background: #e8380d; color: #fff; }
+  .btn-official { background: #2a2a2a; color: #ccc; border: 1px solid #444; }
+  .btn-map { background: #1a73e8; color: #fff; }
 
-  .card-desc {
-    font-size: 11.5px;
-    color: #bbb;
-    line-height: 1.7;
-    margin-bottom: 14px;
+  /* ===== 簡略地図 ===== */
+  .map-section {
+    margin-top: 14px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
   }
-
-  .card-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .map-title {
+    padding: 10px 14px 8px;
+    font-size: 11px; font-weight: 700; color: #ffb400;
+    letter-spacing: 2px; text-transform: uppercase;
+    border-bottom: 1px solid #222;
   }
-
-  .card-meta span {
-    font-size: 10px;
-    color: #666;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  .map-canvas-wrap { padding: 12px; }
+  canvas#mapCanvas {
+    display: block; width: 100%;
+    border-radius: 8px; background: #111;
   }
-  .card-meta span b {
-    color: #aaa;
-    font-weight: 700;
+  .map-legend {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 8px 14px 12px;
   }
-  .meta-icon {
-    font-size: 11px;
+  .legend-item {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 9px; color: #777;
+  }
+  .legend-dot {
+    width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
   }
 
   /* フッター */
   .footer {
-    margin-top: 28px;
-    text-align: center;
-    border-top: 1px solid #222;
-    padding-top: 18px;
+    margin-top: 16px; text-align: center;
+    border-top: 1px solid #1e1e1e; padding-top: 14px;
   }
-  .footer p {
-    font-size: 10px;
-    color: #555;
-    letter-spacing: 1.5px;
-  }
-  .footer .area-badge {
-    display: inline-block;
-    margin-top: 8px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 20px;
-    padding: 4px 14px;
-    font-size: 11px;
-    color: #888;
+  .footer p { font-size: 9px; color: #444; letter-spacing: 0.8px; }
+  .footer .area {
+    display: inline-block; margin-top: 6px;
+    background: #1a1a1a; border: 1px solid #2a2a2a;
+    border-radius: 20px; padding: 3px 12px;
+    font-size: 10px; color: #666;
   }
 </style>
 </head>
 <body>
 <div class="poster">
+
   <div class="header">
     <div class="eyebrow">Shibuya Gourmet Selection</div>
     <h1>渋谷 おすすめ<br><span>グルメ 4選</span></h1>
-    <div class="sub">友人・同僚へのシェア用まとめ</div>
+    <div class="sub">タップして詳細・予約・地図を確認</div>
   </div>
 
   <div class="divider"><span>🍽</span></div>
 
-  <div class="grid">
+  <!-- 2×2グリッド -->
+  <div class="grid2x2">
 
     <!-- 1: もやし -->
     <div class="card">
-      <div class="card-num">1</div>
-      <div class="card-tag">居酒屋</div>
-      <div class="card-name">もやし</div>
-      <div class="card-sub">渋谷センタービルB1F</div>
-      <div class="card-desc">
-        もやし料理 × 飲み放題コースが充実。名門レストラン出身シェフによるヘルシー・高コスパ料理が自慢の隠れ家居酒屋。宴会・女子会にも◎
+      <div class="card-accent-top"></div>
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="もやし">
+        <div class="card-num">1</div>
       </div>
-      <div class="card-meta">
-        <span><span class="meta-icon">📍</span><b>渋谷駅</b> 徒歩3分</span>
-        <span><span class="meta-icon">💴</span>約 <b>¥3,000〜3,999</b></span>
-        <span><span class="meta-icon">🕐</span>17:00〜24:00</span>
+      <div class="card-info">
+        <div class="card-tag">居酒屋</div>
+        <div class="card-name">もやし</div>
+        <div class="card-walk">🚶 <b>徒歩3分</b></div>
+        <div class="card-price">💴 <b>¥3,000〜3,999</b></div>
+      </div>
+      <div class="card-links">
+        <a class="btn btn-tabelog" href="https://tabelog.com/tokyo/A1303/A130301/13030989/" target="_blank">食べログ</a>
+        <a class="btn btn-map" href="https://maps.google.com/?q=渋谷+宇田川町16-8+渋谷センタービル" target="_blank">地図</a>
       </div>
     </div>
 
     <!-- 2: 東京基地 -->
     <div class="card">
-      <div class="card-num">2</div>
-      <div class="card-tag">カフェ / イタリアン</div>
-      <div class="card-name">Risotto Cafe<br>東京基地</div>
-      <div class="card-sub">道玄坂・渋谷センター街 7F</div>
-      <div class="card-desc">
-        常時10種以上の手づくりリゾットが揃うカジュアルカフェ。ランチからディナーまで通し営業で、女子会・誕生日プランも人気。
+      <div class="card-accent-top"></div>
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=80" alt="東京基地">
+        <div class="card-num">2</div>
       </div>
-      <div class="card-meta">
-        <span><span class="meta-icon">📍</span><b>渋谷駅</b>A2出口 徒歩1分</span>
-        <span><span class="meta-icon">💴</span>約 <b>¥1,250〜1,800</b></span>
-        <span><span class="meta-icon">🕐</span>11:30〜23:00</span>
+      <div class="card-info">
+        <div class="card-tag">カフェ / イタリアン</div>
+        <div class="card-name">Risotto Cafe 東京基地</div>
+        <div class="card-walk">🚶 <b>徒歩1分</b></div>
+        <div class="card-price">💴 <b>¥1,250〜1,800</b></div>
+      </div>
+      <div class="card-links">
+        <a class="btn btn-tabelog" href="https://tabelog.com/tokyo/A1303/A130301/13054098/" target="_blank">食べログ</a>
+        <a class="btn btn-official" href="https://www.1or8-kichi.com/" target="_blank">公式</a>
+        <a class="btn btn-map" href="https://maps.google.com/?q=東京基地+渋谷+宇田川町28-1" target="_blank">地図</a>
       </div>
     </div>
 
     <!-- 3: ときわ亭 -->
     <div class="card">
-      <div class="card-num">3</div>
-      <div class="card-tag">焼肉 / ホルモン</div>
-      <div class="card-name">0秒レモンサワー<br>ときわ亭 渋谷</div>
-      <div class="card-sub">道玄坂1-5-5 藤木ビル2F</div>
-      <div class="card-desc">
-        仙台ホルモン焼肉酒場。タンや塩ホルモンが食べ放題コースで3,849円〜と鬼コスパ！0秒サーバーで注ぐレモンサワーが名物。
+      <div class="card-accent-top"></div>
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&q=80" alt="ときわ亭">
+        <div class="card-num">3</div>
       </div>
-      <div class="card-meta">
-        <span><span class="meta-icon">📍</span><b>渋谷駅</b>ハチ公口 徒歩5分</span>
-        <span><span class="meta-icon">💴</span>約 <b>¥3,849〜</b>（食べ飲み放題）</span>
-        <span><span class="meta-icon">🕐</span>平日16:30〜 / 土日12:00〜</span>
+      <div class="card-info">
+        <div class="card-tag">焼肉 / ホルモン</div>
+        <div class="card-name">0秒レモンサワー ときわ亭</div>
+        <div class="card-walk">🚶 <b>徒歩5分</b></div>
+        <div class="card-price">💴 食飲放題 <b>¥3,849〜</b></div>
+      </div>
+      <div class="card-links">
+        <a class="btn btn-tabelog" href="https://tabelog.com/tokyo/A1303/A130301/13247813/" target="_blank">食べログ</a>
+        <a class="btn btn-official" href="https://store.zero-tokiwa.com/detail/shibuya/" target="_blank">公式</a>
+        <a class="btn btn-map" href="https://maps.google.com/?q=ときわ亭+渋谷+道玄坂1-5-5" target="_blank">地図</a>
       </div>
     </div>
 
     <!-- 4: trias dining -->
     <div class="card">
-      <div class="card-num">4</div>
-      <div class="card-tag">ビストロ / 貸切</div>
-      <div class="card-name">trias dining<br>トリアスダイニング</div>
-      <div class="card-sub">桜丘町10-4 2F（渋谷〜代官山間）</div>
-      <div class="card-desc">
-        デザイン×料理×音楽の隠れ家ビストロ。アイスランド産ラムやカナダ産ムール貝が絶品。DJブース完備で貸切・二次会にも最適。
+      <div class="card-accent-top"></div>
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="trias dining">
+        <div class="card-num">4</div>
       </div>
-      <div class="card-meta">
-        <span><span class="meta-icon">📍</span><b>渋谷駅</b> 徒歩5分</span>
-        <span><span class="meta-icon">💴</span>約 <b>¥5,000〜</b></span>
-        <span><span class="meta-icon">🕐</span>11:30〜23:00</span>
+      <div class="card-info">
+        <div class="card-tag">ビストロ / 貸切</div>
+        <div class="card-name">trias dining</div>
+        <div class="card-walk">🚶 <b>徒歩5分</b></div>
+        <div class="card-price">💴 <b>¥5,000〜</b></div>
+      </div>
+      <div class="card-links">
+        <a class="btn btn-tabelog" href="https://tabelog.com/tokyo/A1303/A130301/13224826/" target="_blank">食べログ</a>
+        <a class="btn btn-official" href="https://trias.tokyo.jp/" target="_blank">公式</a>
+        <a class="btn btn-map" href="https://maps.google.com/?q=trias+dining+渋谷+桜丘町10-4" target="_blank">地図</a>
       </div>
     </div>
 
   </div>
 
+  <!-- 簡略地図 -->
+  <div class="map-section">
+    <div class="map-title">📍 駅からの位置マップ</div>
+    <div class="map-canvas-wrap">
+      <canvas id="mapCanvas" width="560" height="360"></canvas>
+    </div>
+    <div class="map-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#fff;border:2px solid #ffb400"></div>渋谷駅</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ffb400"></div>① もやし</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff6b6b"></div>② 東京基地</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4ecdc4"></div>③ ときわ亭</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>④ trias</div>
+    </div>
+  </div>
+
   <div class="footer">
     <p>情報は変更になる場合があります。ご来店前に各店舗へご確認ください。</p>
-    <div class="area-badge">📍 渋谷エリア</div>
+    <div class="area">📍 渋谷エリア</div>
   </div>
+
 </div>
+
+<script>
+const locations = {
+  station: { lat: 35.6580, lng: 139.7016 },
+  shops: [
+    { lat: 35.6612, lng: 139.6987, label: '① もやし',       num: '1', color: '#ffb400', walk: '徒歩3分' },
+    { lat: 35.6614, lng: 139.6982, label: '② 東京基地',     num: '2', color: '#ff6b6b', walk: '徒歩1分' },
+    { lat: 35.6581, lng: 139.6994, label: '③ ときわ亭',     num: '3', color: '#4ecdc4', walk: '徒歩5分' },
+    { lat: 35.6543, lng: 139.7025, label: '④ trias dining', num: '4', color: '#a78bfa', walk: '徒歩5分' },
+  ]
+};
+
+function drawMap() {
+  const canvas = document.getElementById('mapCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  const minLat = 35.6495, maxLat = 35.6660;
+  const minLng = 139.6950, maxLng = 139.7070;
+
+  function toXY(lat, lng) {
+    const x = ((lng - minLng) / (maxLng - minLng)) * (W - 80) + 40;
+    const y = ((maxLat - lat) / (maxLat - minLat)) * (H - 80) + 40;
+    return { x, y };
+  }
+
+  // 背景
+  ctx.fillStyle = '#0e0e0e';
+  ctx.fillRect(0, 0, W, H);
+
+  // グリッド
+  ctx.strokeStyle = '#181818';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 12; i++) {
+    const x = 40 + (i / 12) * (W - 80);
+    ctx.beginPath(); ctx.moveTo(x, 40); ctx.lineTo(x, H - 40); ctx.stroke();
+    const y = 40 + (i / 12) * (H - 80);
+    ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 40, y); ctx.stroke();
+  }
+
+  // 道路
+  const roads = [
+    // 道玄坂
+    [{ lat: 35.6580, lng: 139.7016 }, { lat: 35.6548, lng: 139.7005 }],
+    // センター街方向
+    [{ lat: 35.6580, lng: 139.7016 }, { lat: 35.6618, lng: 139.6978 }],
+    // 公園通り方向
+    [{ lat: 35.6580, lng: 139.7016 }, { lat: 35.6630, lng: 139.7010 }],
+    // 桜丘方向
+    [{ lat: 35.6580, lng: 139.7016 }, { lat: 35.6540, lng: 139.7030 }],
+    // 横方向（道玄坂〜センター街つなぎ）
+    [{ lat: 35.6580, lng: 139.6994 }, { lat: 35.6595, lng: 139.6985 }],
+  ];
+
+  ctx.lineCap = 'round';
+  roads.forEach(road => {
+    const p1 = toXY(road[0].lat, road[0].lng);
+    const p2 = toXY(road[1].lat, road[1].lng);
+    ctx.strokeStyle = '#252525';
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+  });
+
+  // 道路ラベル
+  ctx.fillStyle = '#383838';
+  ctx.font = '10px sans-serif';
+  const dkPos = toXY(35.6560, 139.7009);
+  ctx.fillText('道玄坂', dkPos.x + 5, dkPos.y);
+  const ctPos = toXY(35.6608, 139.6978);
+  ctx.fillText('センター街', ctPos.x - 36, ctPos.y + 14);
+  const skPos = toXY(35.6550, 139.7028);
+  ctx.fillText('桜丘', skPos.x + 5, skPos.y + 4);
+
+  // 渋谷駅
+  const st = toXY(locations.station.lat, locations.station.lng);
+
+  // 各店舗→駅の点線
+  locations.shops.forEach(shop => {
+    const pos = toXY(shop.lat, shop.lng);
+    ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = shop.color + '40';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(pos.x, pos.y); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // 渋谷駅ドット
+  ctx.beginPath();
+  ctx.arc(st.x, st.y, 18, 0, Math.PI * 2);
+  ctx.fillStyle = '#1e1e1e';
+  ctx.fill();
+  ctx.strokeStyle = '#ffb400';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('渋谷駅', st.x, st.y + 4);
+  ctx.textAlign = 'left';
+
+  // 各店舗
+  locations.shops.forEach(shop => {
+    const pos = toXY(shop.lat, shop.lng);
+
+    // 外リング
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = shop.color + '22';
+    ctx.fill();
+
+    // ドット本体
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, 13, 0, Math.PI * 2);
+    ctx.fillStyle = shop.color;
+    ctx.fill();
+
+    // 番号
+    ctx.fillStyle = '#000';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(shop.num, pos.x, pos.y + 4);
+
+    // 店名ラベル
+    ctx.fillStyle = shop.color;
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'left';
+    let lx = pos.x + 20, ly = pos.y - 4;
+    if (lx + 80 > W - 10) lx = pos.x - 90;
+
+    ctx.fillText(shop.label, lx, ly);
+
+    // 徒歩時間ラベル
+    ctx.fillStyle = '#fff';
+    ctx.font = '9px sans-serif';
+    ctx.fillText('🚶 ' + shop.walk, lx, ly + 13);
+
+    ctx.textAlign = 'left';
+  });
+
+  // スケール
+  const sc1 = toXY(35.6498, 139.6960);
+  const sc2 = toXY(35.6498, 139.6978);
+  ctx.strokeStyle = '#444';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(sc1.x, H - 22); ctx.lineTo(sc2.x, H - 22);
+  ctx.moveTo(sc1.x, H - 26); ctx.lineTo(sc1.x, H - 18);
+  ctx.moveTo(sc2.x, H - 26); ctx.lineTo(sc2.x, H - 18);
+  ctx.stroke();
+  ctx.fillStyle = '#555';
+  ctx.font = '9px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('約200m', (sc1.x + sc2.x) / 2, H - 8);
+  ctx.textAlign = 'left';
+
+  // 北矢印
+  ctx.fillStyle = '#444';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('N↑', W - 36, 28);
+}
+
+window.addEventListener('load', drawMap);
+</script>
+
 </body>
 </html>
